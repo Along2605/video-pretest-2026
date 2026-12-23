@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="font.css" />
+    <title>Phụ đề, tờ giấy ghim, gói tin, số đếm</title>
+    <!-- Các mảnh nhỏ, mỗi mảnh chụp một lần rồi dán lại vào từng khung hình. -->
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1564px;
+        height: 380px;
+        overflow: hidden;
+        background: #f2d78a;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        color: #2a2f45;
+      }
+      /* phụ đề: 1564 x 108 */
+      #pd {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1564px;
+        height: 108px;
+        background: #e2bd62;
+      }
+      #pd .giay {
+        position: absolute;
+        inset: 0 0 4px 0;
+        background: #fffdf5;
+        border-radius: 8px;
+        box-shadow: 0 4px 0 #c79f45;
+      }
+      #pd .chu {
+        position: absolute;
+        inset: 0 0 4px 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 0 44px;
+        font-size: 36px;
+        line-height: 46px;
+        font-weight: 500;
+        text-wrap: balance;
+      }
+      /* tờ giấy ghim: 296 x 250 */
+      #tin {
+        position: absolute;
+        left: 0;
+        top: 120px;
+        width: 296px;
+        height: 250px;
+        background: #f2d78a;
+      }
+      #tin .bong {
+        position: absolute;
+        left: 18px;
+        top: 16px;
+        width: 264px;
+        height: 222px;
+        background: #c9a24c;
+        opacity: 0.55;
+        border-radius: 4px;
+      }
+      #tin .to {
+        position: absolute;
+        left: 12px;
+        top: 8px;
+        width: 264px;
+        height: 222px;
+        background: #fffdf5;
+        border-radius: 4px;
+        padding: 34px 20px 0;
+      }
+      #tin .ghim {
+        position: absolute;
+        left: 132px;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 36% 32%, #ff9a86 0 18%, #d2483c 45%, #a8322a 100%);
+        box-shadow: 2px 4px 3px #0003;
+      }
+      #tin .p {
+        font-size: 21px;
+        font-weight: 500;
+        color: #7a6a45;
+      }
+      #tin .t {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-top: 2px;
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        color: #22304d;
+        text-wrap: balance;
+      }
+      #tin .c {
+        font-family: 'Playpen Sans', cursive;
+        font-size: 27px;
+        font-weight: 600;
+        color: #b5413b;
+        margin-top: 6px;
+      }
+      #tin .v {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        height: 12px;
+        border-radius: 6px;
+        background: #eadfbf;
+        overflow: hidden;
+      }
+      #tin .v i {
+        display: block;
+        height: 100%;
+        border-radius: 6px;
+        background: #3f8f5f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pd">
+      <div class="giay"></div>
+      <div class="chu"></div>
+    </div>
+    <div id="tin">
+      <div class="bong"></div>
+      <div class="to">
+        <div class="p"></div>
+        <div class="t"></div>
+        <div class="c"></div>
+        <div class="v"><i></i></div>
+      </div>
+      <div class="ghim"></div>
+    </div>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      function pd(s) {
+        const e = $('#pd .chu');
+        e.textContent = s;
+        e.style.fontSize = '';
+        let z = 36;
+        while (e.scrollHeight > 108 && z > 26) {
+          z -= 1;
+          e.style.fontSize = z + 'px';
+          e.style.lineHeight = z * 1.27 + 'px';
+        }
+        e.style.lineHeight = z == 36 ? '' : e.style.lineHeight;
+        return z;
+      }
+      function tin(o) {
+        $('#tin .p').textContent = o.p;
+        const t = $('#tin .t');
+        t.textContent = o.t;
+        let z = 28;
+        t.style.fontSize = '';
+        while ((t.scrollHeight > 70 || t.scrollWidth > 226) && z > 18) {
+          z -= 1;
+          t.style.fontSize = z + 'px';
+        }
+        $('#tin .c').textContent = o.c;
+        $('#tin .v i').style.width = (o.v * 100).toFixed(1) + '%';
+      }
+      function goiTin(s, c, r, nen) {
+        let e = document.getElementById('gt');
+        if (!e) {
+          e = document.createElement('div');
+          e.id = 'gt';
+          document.body.append(e);
+        }
+        e.style.cssText =
+          'position:absolute;left:320px;top:120px;width:360px;height:90px;display:grid;place-items:center;background:' +
+          nen;
+        e.innerHTML = s
+          ? `<span style="background:${c};color:#1b2f2a;font:700 25px 'Be Vietnam Pro';padding:3px 15px 5px;border-radius:19px;white-space:nowrap">${s.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`
+          : `<span style="width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${c}"></span>`;
+        const q = e.firstChild.getBoundingClientRect();
+        return [q.width, q.height];
+      }
+      function so(n, nen) {
+        let e = document.getElementById('gt');
+        if (!e) {
+          e = document.createElement('div');
+          e.id = 'gt';
+          document.body.append(e);
+        }
+        e.style.cssText =
+          'position:absolute;left:320px;top:120px;width:90px;height:90px;display:grid;place-items:center;background:' +
+          nen;
+        e.innerHTML = `<span style="font:700 52px 'Playpen Sans';color:#ffd75e;line-height:60px">${n}</span>`;
+        return 1;
+      }
+      const sanSang = document.fonts.ready
+        .then(() =>
+          Promise.all(
+            [
+              '500 20px "Be Vietnam Pro"',
+              '700 20px "Be Vietnam Pro"',
+              '600 20px "Playpen Sans"',
+              '700 20px "Playpen Sans"',
+            ].map((f) => document.fonts.load(f, 'aăâđêôơư ệ Ộ')),
+          ),
+        )
+        .then(() => 1);
+    </script>
+  </body>
+</html>

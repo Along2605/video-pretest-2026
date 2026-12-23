@@ -1,0 +1,11 @@
+# kết quả quay, dựng lại được bằng lệnh
+/ra/
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+# giọng đọc tạo lại được, riêng bài mẫu có sẵn giọng để chạy thử không cần mạng
+/bai/*/giong/
+!/bai/mau/giong/
+.DS_Store
+Thumbs.db

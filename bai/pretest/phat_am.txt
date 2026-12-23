@@ -1,0 +1,9 @@
+# Sửa cách đọc của giọng. Mỗi dòng: từ=cách đọc, phân biệt hoa thường. Phụ đề và bảng vẫn hiện chữ gốc.
+# Sửa xong chạy lại, chỉ những cảnh có từ đó được tạo giọng lại.
+S3=S ba
+EC2=E C hai
+IaaS=i a a S
+PaaS=pi a a S
+SaaS=S a a S
+NoSQL=nâu S Q L
+RACI=ra xi

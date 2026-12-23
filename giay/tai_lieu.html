@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tài liệu</title>
+    <!-- Trang in tài liệu PDF. may/tai_lieu.py nạp nội dung bài, chạy tai_lieu.js rồi in ra PDF. -->
+    <link rel="stylesheet" href="../bang/font.css" />
+    <style>
+      :root {
+        --muc: #22302c;
+        --bang: #1d4238;
+        --xam: #5b6b64;
+        --ke: #cfd8d0;
+        --dung: #2a7a3e;
+        --sai: #b23a31;
+        --xanh: #1d5f9c;
+        --dau: #ffe58a;
+      }
+      @page {
+        size: A4;
+        margin: 17mm 16mm 17mm;
+        @bottom-center {
+          content: counter(page);
+          font: 500 9pt 'Be Vietnam Pro';
+          color: #5b6b64;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        color: var(--muc);
+        orphans: 2;
+        widows: 2;
+        font:
+          400 10.3pt/1.5 'Be Vietnam Pro',
+          sans-serif;
+        font-variant-numeric: lining-nums;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Playpen Sans', cursive;
+        color: var(--bang);
+        line-height: 1.22;
+        margin: 0;
+        break-after: avoid;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: 27pt;
+      }
+      h2 {
+        font-size: 19pt;
+      }
+      h3 {
+        font-size: 14.2pt;
+      }
+      p {
+        margin: 0 0 6pt;
+      }
+      ul,
+      ol {
+        margin: 0 0 7pt;
+        padding-left: 14pt;
+      }
+      li {
+        margin: 0 0 3pt;
+        break-inside: avoid;
+      }
+      .nd > p:first-child:not(:last-child) {
+        break-after: avoid;
+      }
+      li::marker {
+        color: var(--sai);
+      }
+      b,
+      strong {
+        font-weight: 600;
+      }
+      em {
+        font-style: normal;
+        font-weight: 600;
+      }
+      code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9em;
+        background: #f1f4ee;
+        border-radius: 3px;
+        padding: 0.5pt 3pt;
+        font-variant-ligatures: none;
+      }
+      pre {
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-ligatures: none;
+        font-size: 8.9pt;
+        line-height: 1.46;
+        background: #f1f4ee;
+        border-radius: 4px;
+        padding: 6pt 9pt;
+        margin: 5pt 0 6pt;
+        white-space: pre;
+        overflow: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      section {
+        break-before: page;
+      }
+      section.dau {
+        break-before: auto;
+      }
+      .nhap {
+        font-size: 12pt;
+        color: var(--xam);
+        margin: 5pt 0 12pt;
+      }
+      .hai {
+        columns: 2;
+        column-gap: 9mm;
+      }
+      /* mục lục */
+      .ml {
+        columns: 2;
+        column-gap: 10mm;
+        margin-top: 5pt;
+      }
+      .ml div {
+        break-inside: avoid;
+        margin-bottom: 5pt;
+      }
+      .ml a {
+        display: flex;
+        gap: 5pt;
+        font-size: 8.9pt;
+        line-height: 1.43;
+      }
+      .ml a span:last-child {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+        color: var(--xam);
+      }
+      .ml a.p {
+        font-weight: 600;
+        font-size: 9.9pt;
+        border-bottom: 1px solid var(--ke);
+        margin-bottom: 2pt;
+        padding-bottom: 1.5pt;
+      }
+      /* tra nhanh */
+      .tra h4 {
+        font: 600 10.2pt/1.3 'Be Vietnam Pro';
+        margin: 9pt 0 2pt;
+        color: var(--bang);
+        break-after: avoid;
+      }
+      .tra h4:first-child {
+        margin-top: 0;
+      }
+      .tra table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.7pt;
+        line-height: 1.36;
+      }
+      .tra td {
+        padding: 2.6pt 4pt 2.6pt 0;
+        border-top: 0.7px solid var(--ke);
+        vertical-align: top;
+      }
+      .tra td:nth-child(1) {
+        width: 43%;
+      }
+      .tra td:nth-child(2) {
+        font-weight: 600;
+      }
+      .tra td:nth-child(3) {
+        width: 26pt;
+        text-align: right;
+        color: var(--xam);
+        padding-right: 0;
+        white-space: nowrap;
+      }
+      .tra tr {
+        break-inside: avoid;
+      }
+      .tra code {
+        font-size: 0.92em;
+        padding: 0 2pt;
+      }
+      /* mở phần: tấm bảng nhỏ */
+      .ph {
+        padding-top: 0.7mm;
+      }
+      .mo {
+        display: grid;
+        grid-template-columns: 33mm 1fr;
+        align-items: center;
+        background: var(--bang);
+        border: 1.5mm solid #a8743f;
+        border-radius: 1.4mm;
+        color: #f4f2e8;
+        padding: 3.2mm 6mm 3.6mm 0;
+        margin-bottom: 7mm;
+      }
+      .mo .n {
+        font: 700 50pt/1 'Playpen Sans';
+        color: #ffd75e;
+        text-align: center;
+      }
+      .mo h2 {
+        color: #f4f2e8;
+        font-size: 22pt;
+      }
+      .mo p {
+        margin: 2pt 0 0;
+        color: #c4d6cd;
+        font-size: 10pt;
+      }
+      .bai {
+        margin: 0 0 5mm;
+      }
+      .bai h3 {
+        margin: 0 0 5pt;
+        padding-top: 2pt;
+      }
+      .bai h3 span {
+        color: var(--sai);
+        margin-right: 5pt;
+      }
+      .nd table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 3pt 0 7pt;
+        font-size: 9.7pt;
+      }
+      .nd td,
+      .nd th {
+        border-top: 1px solid var(--ke);
+        padding: 4pt 8pt 4pt 0;
+        text-align: left;
+        vertical-align: top;
+      }
+      .nd th {
+        border-top: 0;
+        font-weight: 600;
+        color: var(--bang);
+      }
+      .nd td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      figure {
+        margin: 2pt 0 5mm;
+        break-inside: avoid;
+        text-align: center;
+      }
+      figure svg {
+        display: inline-block;
+        max-width: 100%;
+      }
+      svg text {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        white-space: pre;
+      }
+      svg .mono {
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-ligatures: none;
+      }
+      svg .tay {
+        font-family: 'Playpen Sans', cursive;
+      }
+      /* câu hỏi */
+      .cau {
+        break-inside: avoid;
+        border-top: 1.4px solid var(--bang);
+        padding: 5.5pt 0 0;
+        margin: 0 0 5.6mm;
+      }
+      .de {
+        font-weight: 600;
+        font-size: 10.8pt;
+        line-height: 1.42;
+      }
+      .de .so {
+        font-family: 'Playpen Sans';
+        font-weight: 700;
+        color: var(--sai);
+        margin-right: 5pt;
+        white-space: nowrap;
+      }
+      .nhan {
+        font: 600 7.7pt/1 'Be Vietnam Pro';
+        font-style: normal;
+        letter-spacing: 0;
+        padding: 2pt 5pt 2.2pt;
+        border-radius: 3pt;
+        background: #ffe58a;
+        color: #554200;
+        margin-left: 6pt;
+        vertical-align: 1.5pt;
+        white-space: nowrap;
+      }
+      .de .nhan {
+        float: right;
+        margin: 2.5pt 0 2pt 9pt;
+      }
+      .vi {
+        color: var(--xam);
+        margin: 1.5pt 0 5pt;
+        font-size: 9.9pt;
+        line-height: 1.44;
+      }
+      .lc {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.8pt;
+        line-height: 1.42;
+      }
+      .lc td {
+        padding: 3.2pt 7pt 3.2pt 0;
+        vertical-align: top;
+      }
+      .lc td.k {
+        width: 21pt;
+        padding-left: 4pt;
+        padding-right: 4pt;
+      }
+      .lc .k i {
+        display: grid;
+        place-items: center;
+        width: 14.5pt;
+        height: 14.5pt;
+        border-radius: 50%;
+        border: 1px solid #9aa8a1;
+        font: 600 8.6pt/1 'Be Vietnam Pro';
+        color: var(--xam);
+      }
+      .lc tr.d td {
+        background: #e4f2e2;
+      }
+      .lc tr.d .k i {
+        background: var(--dung);
+        border-color: var(--dung);
+        color: #fff;
+      }
+      .lc tr.d .cn {
+        font-weight: 600;
+      }
+      .lc tr.t .k i {
+        border-color: #b98a16;
+        color: #8f6200;
+      }
+      .lc .ly {
+        color: #43524c;
+      }
+      .lc tr.d .ly {
+        color: #1f5d30;
+        font-weight: 400;
+      }
+      .lc.ngan .cn {
+        width: var(--w, 34%);
+      }
+      .lc.dai .ly {
+        display: block;
+        font-size: 9.4pt;
+      }
+      .nho {
+        margin: 5pt 0 0;
+        font-size: 10pt;
+      }
+      .nho b {
+        color: var(--bang);
+      }
+      .nho span {
+        background: #fff0b0;
+        padding: 1pt 3pt;
+        border-radius: 2pt;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      .luuy {
+        margin: 4pt 0 0;
+        font-size: 9.4pt;
+        color: var(--xanh);
+        line-height: 1.44;
+      }
+      .chuthich {
+        margin: 3pt 0 8pt;
+        color: var(--xam);
+      }
+      .mo.khongso {
+        grid-template-columns: 1fr;
+        padding-left: 6mm;
+      }
+      #bang {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1536px;
+        height: 864px;
+        overflow: hidden;
+        visibility: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bang"></div>
+    <main></main>
+    <script src="../bang/ve.js"></script>
+    <script src="../bang/noi_dung.js"></script>
+  </body>
+</html>

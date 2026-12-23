@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="font.css" />
+    <title>Tường, khung gỗ, máng phấn</title>
+    <!-- Phần nền đứng yên của khung hình 1920 x 1080, chụp một lần. -->
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #f2d78a;
+        font-family: 'Be Vietnam Pro', sans-serif;
+      }
+      .chan {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 938px;
+        bottom: 0;
+        background: #e2bd62;
+      }
+      .chan::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 9px;
+        background: #cda448;
+      }
+      .chan::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        height: 5px;
+        background: #ecca74;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chan"></div>
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+      <defs>
+        <linearGradient id="go" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b27d4c" />
+          <stop offset="1" stop-color="#8f5f36" />
+        </linearGradient>
+      </defs>
+      <!-- bóng đổ trên tường -->
+      <path d="M44 40H1616V952H44Z" fill="#c9a24c" opacity=".55" />
+      <!-- khung gỗ -->
+      <rect x="34" y="24" width="1572" height="900" rx="7" fill="url(#go)" />
+      <path d="M34 31a7 7 0 0 1 7-7H1599a7 7 0 0 1 7 7L1588 42H52Z" fill="#c48e5a" />
+      <path d="M34 31L52 42V906L34 917Z" fill="#a8743f" />
+      <path d="M1606 31L1588 42V906L1606 917Z" fill="#8a5a31" />
+      <path d="M52 906H1588V42" fill="none" stroke="#6d4526" stroke-width="3" />
+      <path d="M50.500 906V40.500H1588" fill="none" stroke="#5c3a20" stroke-width="3" />
+      <rect x="52" y="42" width="1536" height="864" fill="#1d4238" />
+      <!-- máng phấn -->
+      <path d="M24 922H1616L1610 946H30Z" fill="#a8733f" />
+      <path d="M24 922H1616V929H24Z" fill="#cf9a64" />
+      <path d="M30 946H1610V952H30Z" fill="#6d4526" />
+      <g stroke-linecap="round">
+        <path d="M120 918H176" stroke="#fbfaf3" stroke-width="10" />
+        <path d="M196 918H238" stroke="#ffd75e" stroke-width="10" />
+        <path d="M262 918H312" stroke="#ff9f9f" stroke-width="10" />
+        <path d="M330 918H362" stroke="#8fd3ff" stroke-width="10" />
+      </g>
+      <g id="gie">
+        <rect x="1396" y="906" width="104" height="10" rx="3" fill="#8a5a31" />
+        <rect x="1400" y="914" width="96" height="13" rx="2" fill="#3f4658" />
+      </g>
+    </svg>
+  </body>
+</html>

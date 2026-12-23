@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thi thử</title>
+    <!-- Trang thi thử. may/de_thi.py điền phông chữ và câu hỏi vào rồi ghi ra một file chạy không cần mạng. -->
+    <style>
+      /*PHONG*/
+      :root {
+        --bang: #1d4238;
+        --phan: #f4f2e8;
+        --vang: #ffd75e;
+        --hong: #ff9f9f;
+        --la: #a9e88b;
+        --troi: #8fd3ff;
+        --mo: #b9dccf;
+        --go: #a8743f;
+        --tuong: #f2d78a;
+        --chu: #22304d;
+        --do: #b5413b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--tuong);
+        color: var(--chu);
+        font:
+          400 17px/1.55 'Be Vietnam Pro',
+          system-ui,
+          sans-serif;
+        padding: 22px 18px 60px;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+      }
+      .bang {
+        background: var(--bang);
+        color: var(--phan);
+        border: 12px solid var(--go);
+        border-bottom-width: 18px;
+        border-radius: 8px;
+        padding: 30px 34px 34px;
+        box-shadow: 8px 10px 0 #c9a24c;
+      }
+      h1,
+      h2 {
+        font-family: 'Playpen Sans', cursive;
+        margin: 0;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 46px);
+      }
+      h2 {
+        font-size: 27px;
+        color: var(--vang);
+      }
+      p {
+        margin: 10px 0;
+      }
+      .mo {
+        color: var(--mo);
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 20px;
+        cursor: pointer;
+        background: var(--vang);
+        color: #2b2410;
+      }
+      button.p {
+        background: #ffffff1c;
+        color: var(--phan);
+      }
+      button:hover {
+        filter: brightness(1.07);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid var(--troi);
+        outline-offset: 3px;
+      }
+      .hang {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        align-items: center;
+      }
+      .chon {
+        display: grid;
+        gap: 9px;
+        margin: 20px 0 4px;
+      }
+      .chon label {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        cursor: pointer;
+      }
+      .chon input {
+        width: 20px;
+        height: 20px;
+        margin: 3px 0 0;
+        accent-color: var(--vang);
+        flex: none;
+      }
+      /* lúc làm bài */
+      .lam {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 262px;
+        gap: 26px;
+        align-items: start;
+      }
+      .dau {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: baseline;
+        margin-bottom: 12px;
+      }
+      .dau b {
+        font-family: 'Playpen Sans';
+        font-size: 25px;
+        color: var(--vang);
+      }
+      .en {
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 1.42;
+        margin: 0;
+      }
+      pre {
+        background: #10261f;
+        border-radius: 8px;
+        padding: 14px 18px;
+        overflow-x: auto;
+        font:
+          400 15.5px/1.5 'JetBrains Mono',
+          monospace;
+        font-variant-ligatures: none;
+        margin: 14px 0;
+      }
+      .o {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 10px 12px;
+        border: 2px solid #ffffff2e;
+        border-radius: 9px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      .o:hover {
+        border-color: #ffffff70;
+      }
+      .o input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .o i {
+        width: 34px;
+        height: 34px;
+        border: 2.5px solid var(--phan);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 700 18px/1 'Playpen Sans';
+      }
+      .o span {
+        padding-top: 4px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .o:has(input:checked) {
+        border-color: var(--vang);
+        background: #ffd75e1f;
+      }
+      .o:has(input:checked) i {
+        background: var(--vang);
+        border-color: var(--vang);
+        color: #2b2410;
+      }
+      .o:has(:focus-visible) {
+        outline: 3px solid var(--troi);
+      }
+      .giay {
+        background: #fffdf5;
+        border-radius: 6px;
+        padding: 18px 16px 16px;
+        box-shadow: 5px 6px 0 #c9a24c;
+        position: sticky;
+        top: 16px;
+      }
+      .gio {
+        font: 700 40px/1 'Playpen Sans';
+        text-align: center;
+        color: var(--do);
+        font-variant-numeric: tabular-nums;
+      }
+      .giay p {
+        font-size: 14.5px;
+        margin: 8px 0 10px;
+        text-align: center;
+      }
+      .so {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+      }
+      .so button {
+        padding: 0;
+        height: 29px;
+        font-size: 13px;
+        background: #efe6cb;
+        color: var(--chu);
+        border-radius: 5px;
+        position: relative;
+      }
+      .so .r {
+        background: #3f8f5f;
+        color: #fff;
+      }
+      .so .h {
+        outline: 2.5px solid var(--do);
+        outline-offset: 0;
+      }
+      .so .c::after {
+        content: '';
+        position: absolute;
+        right: -2px;
+        top: -3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--do);
+      }
+      .giay .nop {
+        width: 100%;
+        margin-top: 14px;
+        background: var(--do);
+        color: #fff;
+      }
+      /* kết quả */
+      .kq {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .kq .d {
+        font: 700 74px/1 'Playpen Sans';
+        color: var(--hong);
+      }
+      .kq .d.dat {
+        color: var(--la);
+      }
+      .ph {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 4px 26px;
+        margin: 16px 0 0;
+        font-size: 15.5px;
+      }
+      .ph div {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #ffffff26;
+        padding: 4px 0;
+      }
+      .xem {
+        background: #fffdf5;
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin-top: 20px;
+        box-shadow: 5px 6px 0 #c9a24c;
+      }
+      .xem .en {
+        font-size: 18px;
+      }
+      .xem .vi {
+        color: #66716c;
+        margin: 4px 0 10px;
+      }
+      .xem pre {
+        background: #eef1ea;
+        color: var(--chu);
+      }
+      .xem li {
+        list-style: none;
+        padding: 8px 12px;
+        border-radius: 7px;
+        margin-top: 5px;
+      }
+      .xem ul {
+        padding: 0;
+        margin: 0;
+      }
+      .xem li.d {
+        background: #dff0dc;
+      }
+      .xem li.s.c {
+        background: #fae0dc;
+      }
+      .xem li small {
+        display: block;
+        color: #4d5a55;
+        font-size: 15px;
+      }
+      .xem li.d small {
+        color: #1f5d30;
+      }
+      .xem li b {
+        margin-right: 6px;
+      }
+      .nho {
+        background: #fff0b0;
+        border-radius: 6px;
+        padding: 7px 12px;
+        margin: 12px 0 0;
+        font-weight: 600;
+      }
+      .luu {
+        color: #1d5f9c;
+        font-size: 15.5px;
+        margin: 8px 0 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 860px) {
+        body {
+          padding: 10px 8px 40px;
+        }
+        .bang {
+          border-width: 7px;
+          border-bottom-width: 11px;
+          padding: 18px 16px 22px;
+        }
+        .lam {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .giay {
+          position: static;
+        }
+        .so {
+          grid-template-columns: repeat(10, 1fr);
+        }
+        .en {
+          font-size: 18px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button {
+          transition: filter 0.15s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="m"></main>
+    <script>
+      /*DU LIEU*/
+    </script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)],
+        M = $('#m'),
+        e = (s) =>
+          String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;'),
+        C = 'ABCDEFG',
+        KHOA = 'thi-thu-' + THI.ma;
+      document.title = THI.ten;
+      let nho = { diem: [], sai: {} };
+      try {
+        Object.assign(nho, JSON.parse(localStorage.getItem(KHOA) || '{}'));
+      } catch (x) {}
+      const ghi = () => {
+        try {
+          localStorage.setItem(KHOA, JSON.stringify(nho));
+        } catch (x) {}
+      };
+      const tron = (a) => {
+        a = [...a];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      let de = null,
+        vt = 0,
+        het = 0,
+        dh = 0;
+      /* đề ít câu hơn dự tính thì giảm số câu cần đạt theo tỉ lệ */
+      const canDat = () => Math.ceil((THI.dat * de.length) / THI.cau);
+      function mo() {
+        clearInterval(dh);
+        de = null;
+        const sai = CAU.filter((c) => nho.sai[c.id]),
+          n = Math.min(THI.cau, CAU.length);
+        M.innerHTML = `<div class="bang"><h1>${e(THI.ten)}</h1><p>${n} câu ngẫu nhiên từ ${CAU.length} câu, ${THI.phut} phút, đúng từ ${Math.ceil((THI.dat * n) / THI.cau)} câu là đạt. Thứ tự đáp án được xáo trộn. Câu nhiều đáp án phải chọn đủ và đúng hết mới tính điểm.</p>${nho.diem.length ? `<p class="mo">Các lần trước: ${nho.diem.slice(-8).join(', ')}</p>` : ''}<div class="chon">${PHAN.length > 1 ? PHAN.map((t, i) => `<label><input type="checkbox" name="ph" value="${i + 1}" checked><span>${e(t)}, ${CAU.filter((c) => c.ph == i + 1).length} câu</span></label>`).join('') : ''}${sai.length ? `<label><input type="checkbox" id="uu" checked><span>Ưu tiên ${sai.length} câu em từng làm sai</span></label>` : ''}</div><div class="hang"><button id="bd">Bắt đầu làm bài</button></div></div>`;
+        $$('[name=ph]').forEach((i) => (i.onchange = () => ($('#bd').disabled = !$('[name=ph]:checked'))));
+        $('#bd').onclick = () => {
+          const chon = $$('[name=ph]:checked').map((x) => +x.value),
+            kho = CAU.filter((c) => PHAN.length < 2 || chon.includes(c.ph)),
+            uu = $('#uu')?.checked ? tron(kho.filter((c) => nho.sai[c.id])).slice(0, Math.ceil(THI.cau * 0.6)) : [],
+            con = tron(kho.filter((c) => !uu.includes(c)));
+          de = tron([...uu, ...con].slice(0, THI.cau)).map((c) => ({
+            c,
+            tt: tron(c.chon.map((_, j) => j)).sort((a, b) => cuoi(c.chon[a]) - cuoi(c.chon[b])),
+            tl: [],
+            co: 0,
+          }));
+          vt = 0;
+          het = Date.now() + THI.phut * 60000;
+          dh = setInterval(gio, 500);
+          ve();
+        };
+      }
+      const cuoi = (s) => (/^(all|none) (of|is|are)|^all are/i.test(s) ? 1 : 0); /* "All of the above" luôn để cuối */
+      function gio() {
+        const s = Math.max(0, Math.round((het - Date.now()) / 1000)),
+          g = $('.gio');
+        if (g) g.textContent = ((s / 60) | 0) + ':' + String(s % 60).padStart(2, '0');
+        if (!s) cham();
+      }
+      function ve() {
+        const q = de[vt],
+          n = q.c.dung.length > 1;
+        M.innerHTML = `<div class="lam"><div class="bang"><div class="dau"><b>Câu ${vt + 1}</b><span class="mo">${n ? 'Chọn ' + q.c.dung.length + ' đáp án' : 'Chọn một đáp án'}</span></div><p class="en">${e(q.c.de)}</p>${q.c.ma ? `<pre>${e(q.c.ma)}</pre>` : ''}<div role="${n ? 'group' : 'radiogroup'}">${q.tt.map((j, x) => `<label class="o"><input type="${n ? 'checkbox' : 'radio'}" name="t" value="${j}" ${q.tl.includes(j) ? 'checked' : ''}><i>${C[x]}</i><span>${e(q.c.chon[j])}</span></label>`).join('')}</div><div class="hang"><button class="p" id="tr" ${vt ? '' : 'disabled'}>Câu trước</button><button id="sa" ${vt < de.length - 1 ? '' : 'disabled'}>Câu sau</button><button class="p" id="co">${q.co ? 'Bỏ đánh dấu' : 'Đánh dấu xem lại'}</button></div></div>
+  <div class="giay"><div class="gio"></div><p id="dl"></p><div class="so">${de.map((_, i) => `<button data-i="${i}">${i + 1}</button>`).join('')}</div><button class="nop">Nộp bài</button></div></div>`;
+        gio();
+        dem();
+        $$('[name=t]').forEach(
+          (i) =>
+            (i.onchange = () => {
+              q.tl = $$('[name=t]:checked').map((x) => +x.value);
+              dem();
+            }),
+        );
+        $('#tr').onclick = () => di(vt - 1);
+        $('#sa').onclick = () => di(vt + 1);
+        $('#co').onclick = () => {
+          q.co ^= 1;
+          $('#co').textContent = q.co ? 'Bỏ đánh dấu' : 'Đánh dấu xem lại';
+          dem();
+        };
+        $$('.so button').forEach((b) => (b.onclick = () => di(+b.dataset.i)));
+        const N = $('.nop');
+        N.onclick = () => {
+          const t = de.filter((x) => !x.tl.length).length;
+          if (N.dataset.ch || !t) return cham();
+          N.dataset.ch = 1;
+          N.textContent = `Còn ${t} câu trống, bấm lần nữa để nộp`;
+        };
+      }
+      function dem() {
+        $('#dl').textContent = `Đã làm ${de.filter((x) => x.tl.length).length} trên ${de.length} câu`;
+        $$('.so button').forEach(
+          (b, i) => (b.className = (de[i].tl.length ? 'r ' : '') + (i == vt ? 'h ' : '') + (de[i].co ? 'c' : '')),
+        );
+      }
+      const di = (i) => {
+        vt = Math.max(0, Math.min(de.length - 1, i));
+        ve();
+        scrollTo(0, 0);
+      };
+      const dung = (x) => x.tl.length == x.c.dung.length && x.tl.every((j) => x.c.dung.includes(j));
+      function cham() {
+        clearInterval(dh);
+        const d = de.filter(dung).length,
+          can = canDat(),
+          s = de.filter((x) => !dung(x)),
+          con = Math.max(0, Math.round((het - Date.now()) / 1000)),
+          dl = THI.phut * 60 - con;
+        nho.diem.push(d + '/' + de.length);
+        for (const x of de) dung(x) ? delete nho.sai[x.c.id] : (nho.sai[x.c.id] = 1);
+        ghi();
+        const P = PHAN.map((t, i) => {
+          const q = de.filter((x) => x.c.ph == i + 1);
+          return q.length ? `<div><span>${e(t)}</span><b>${q.filter(dung).length}/${q.length}</b></div>` : '';
+        }).join('');
+        M.innerHTML = `<div class="bang"><div class="kq"><div class="d ${d >= can ? 'dat' : ''}">${d}/${de.length}</div><div><h2>${d >= can ? 'Đạt' : 'Chưa đạt'}</h2><p class="mo">${d >= can ? '' : `Còn thiếu ${can - d} câu.`} Làm trong ${(dl / 60) | 0} phút ${dl % 60} giây.</p></div></div><div class="ph">${P}</div><div class="hang"><button id="lai">Làm đề khác</button></div></div>
+  ${s.length ? `<h2 style="color:var(--chu);margin:30px 0 0">${s.length} câu cần xem lại</h2>` : ''}${s.map((x) => `<div class="xem"><p class="en">Câu ${x.c.so} trong tài liệu. ${e(x.c.de)}</p><p class="vi">${e(x.c.dich)}</p>${x.c.ma ? `<pre>${e(x.c.ma)}</pre>` : ''}<ul>${x.c.chon.map((l, j) => `<li class="${x.c.dung.includes(j) ? 'd' : 's'} ${x.tl.includes(j) ? 'c' : ''}"><b>${x.c.dung.includes(j) ? 'Đúng.' : x.tl.includes(j) ? 'Em chọn.' : 'Sai.'}</b>${e(l)}<small>${e(x.c.vi_sao[j])}</small></li>`).join('')}</ul><p class="nho">${e(x.c.nho)}</p>${x.c.luuy ? `<p class="luu">Lưu ý: ${e(x.c.luuy)}</p>` : ''}</div>`).join('')}`;
+        $('#lai').onclick = mo;
+        scrollTo(0, 0);
+      }
+      addEventListener('keydown', (k) => {
+        if (!de || !$('.o')) return;
+        if (k.key == 'ArrowRight') di(vt + 1);
+        if (k.key == 'ArrowLeft') di(vt - 1);
+        const n = k.key >= '1' && k.key <= '7' ? +k.key - 1 : C.toLowerCase().indexOf(k.key.toLowerCase());
+        if (k.key.length == 1 && n >= 0) $$('.o input')[n]?.click();
+      });
+      mo();
+    </script>
+  </body>
+</html>

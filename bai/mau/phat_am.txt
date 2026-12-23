@@ -1,0 +1,3 @@
+# Sửa cách đọc của giọng. Mỗi dòng: từ=cách đọc, phân biệt hoa thường. Phụ đề và bảng vẫn hiện chữ gốc.
+# Sửa xong chạy lại, chỉ những cảnh có từ đó được tạo giọng lại. Bỏ dấu # ở đầu dòng dưới để thử:
+# request=ri quét
